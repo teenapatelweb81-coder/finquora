@@ -25,6 +25,7 @@ if($domain_ids == 3) {
 <meta name="robots" content="index, follow" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="language" content="English" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="canonical" href="https://www.finquora.org/" />
 <meta name="google-site-verification" content="S-BaUtfGc4DLoz2xDXwlSfhN65BX9isukLMn28jiKyc" />
 <!-- Google tag (gtag.js) -->
@@ -39,7 +40,7 @@ if($domain_ids == 3) {
 <?php }else{ ?>
     <!-- Required meta tags -->
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Expert Financial Consultation with <?= isset($contectUs['company_title']) && !empty($contectUs['company_title']) ? $contectUs['company_title'] : '' ?>™ Quick Registration and Process. Apply Now at <?= isset($contectUs['company_title']) && !empty($contectUs['company_title']) ? $contectUs['company_title'] : '' ?>.com & Get Best Financial Consultation" />
     <meta name="keywords" content="Apply for Personal loan, Personal loan online, personal loan approval" />
 <?php } ?>
