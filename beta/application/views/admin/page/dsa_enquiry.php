@@ -20,6 +20,7 @@
                       <input type="text" name="title" id="title" class="form-control" value="<?= (isset($heading->title)) ? $heading->title : '' ; ?>" required placeholder="Add Title">
 					  <input type="hidden" name="id" value="<?= (isset($heading->id)) ? $heading->id : '' ; ?>">
                     <?php echo form_error('title','<span class="text-danger mt-1">','</span>') ;?>
+					 
                </div>
               
                  <div class="col-md-6">
@@ -32,11 +33,13 @@
                     </div>
                     <?php echo form_error('color','<span class="text-danger mt-1">','</span>'); ?>
                 </div>
-                 <div class=" col-md-6  mt-2">
+                 <div class=" col-md-12  mt-2">
                  
                  <label for="description" class=" form-label">Description</label>
                  <textarea type="description" name="description" id="description" class="form-control" placeholder="Add description" ><?= (isset($heading->description)) ? $heading->description : '' ; ?></textarea>
-                
+                <script>
+                         CKEDITOR.replace( 'description' );
+                        </script>
                 </div>
 				 <?php
 					$selected_domain_id = isset($_GET['domain_id']) ? (int)$_GET['domain_id'] : null;
