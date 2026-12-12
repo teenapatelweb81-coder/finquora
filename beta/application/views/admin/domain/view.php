@@ -16,6 +16,7 @@
 		    <div id="message" class="text-primary text-center"></div>
 
                 <a href="#" onclick="generateLoginLink(1, 'https://fastfinancepartner.com'); return false;" class="btn btn-primary ml-1 float-right"><i class="fa fa-plus text-light fa-sm " aria-hidden="true"></i> FF Admin Panel</a>
+				 <a href="#" onclick="generateLoginLink(1, 'https://rudrpay.in'); return false;" class="btn btn-primary ml-1 float-right"><i class="fa fa-plus text-light fa-sm " aria-hidden="true"></i> Rudrpay Admin Panel</a>
 			<a href="<?php echo base_url('admin/domain-add') ;?>" class="btn btn-primary float-right "><i class="fa fa-plus" aria-hidden="true"></i> Add New Domain </a>
 			<div class="table-responsive ">
                 
