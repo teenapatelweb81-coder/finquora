@@ -168,8 +168,8 @@ public function index()
       if($type == 'branch' ){
         $emailStatus = $this->db->where(array('mobile_no' => $mobile_no, 'email'=> $email, 'role' => 3,'status!=' => 3))->where('email not like', '%Unpaid%')->get('branch_franchise')->row_array();
       }else {
-        $emailStatus = $this->db->where(array('mobile_no' => $mobile_no, 'email'=> $email, 'role' => 2,'status!=' => 3))->where('email not like', '%Unpaid%')->get('user_master')->row_array();
-      }
+          $emailStatus = $this->db->where(array('mobile_no' => $mobile_no, 'email'=> $email, 'status!=' => 3))->where('email not like', '%Unpaid%')->get('user_master')->row_array();
+            }
 
 // print_r($emailStatus);die;
       $email_config = $this->db->where('domain_id', domain_id_get())->get('email_config')->row_array();
