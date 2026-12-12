@@ -2801,6 +2801,59 @@ public function userPaymentAgen($id)
             }
         }
 
+        public function dsa_enquiry()
+        {
+            $data['titenquiry'] = 'DSA Enquiry-';
+            $data['keywords'] = 'cureent-opening,page,test';
+            $data['description'] = 'This is DSA Enquiry page';
+            $domain_id = domain_id_get();
+            $data['heading'] =  $this->db->where('domain_id',$domain_id)->where('type','dsa_enquiry')->get('settings')->row_array();
+            $data['states'] = $this->db->get('states')->result_array();
+            $this->load->view('Page/template/header', $data);
+            $this->load->view('Page/dsa_enquiry', $data);
+            $this->load->view('Page/template/footer', $data);
+        }
+
+        
+        public function dsa_enquiry_insert() {
+            $this->form_validation->set_rules('name', 'Full Name', 'required|trim|max_length[100]');
+            $this->form_validation->set_rules('mobile', 'Mobile Number', 'required');
+            $this->form_validation->set_rules('email', 'Email', 'valid_email|max_length[100]');
+            $this->form_validation->set_rules('state', 'State', 'required');
+            $this->form_validation->set_rules('city', 'City', 'required|max_length[50]');
+            $this->form_validation->set_rules('pincode', 'Pincode', 'required');
+            $this->form_validation->set_rules('terms', 'Terms and Conditions', 'required');
+            $this->form_validation->set_rules('domain_id', 'Domain ID', 'required');
+
+            if ($this->form_validation->run() == FALSE) {
+                $this->session->set_flashdata('error', validation_errors());
+                redirect('dsa-enquiry');
+            } else {    
+                $data = array(
+                    'name' => $this->input->post('name'),
+                    'mobile' => $this->input->post('mobile'),
+                    'email' => $this->input->post('email'),
+                    'address' => $this->input->post('address'),
+                    'state' => $this->input->post('state'),
+                    'city' => $this->input->post('city'),
+                    'pincode' => $this->input->post('pincode'),
+                    'domain_id' => $this->input->post('domain_id') ?: NULL,
+                    'status' => 'pending',
+                    'created_at' => date('Y-m-d H:i:s')
+                );
+
+            $insert_id = $this->Page_Model->insert_data($data, 'dsa_enquiry_tbl');
+
+                if ($insert_id) {
+                    $this->session->set_flashdata('success', 'Thank you for your enquiry. We will contact you soon!');
+                    redirect('dsa-enquiry');
+                } else {
+                    $this->session->set_flashdata('error', 'There was an error submitting your enquiry. Please try again.');
+                    redirect('dsa-enquiry');
+                }
+            }
+        }
+
   public function products()
   {
         show_404();

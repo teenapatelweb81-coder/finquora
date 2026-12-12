@@ -15004,6 +15004,28 @@ public function update_agreement_status() {
     echo json_encode($response);
 }
 
+
+public function dsaEnquiry()
+{
+    if ($this->session->userdata('type') != 'admin' && !has_permission('DSA Enquiry')) {
+        $this->session->set_flashdata('message', 'You do not have permission to access this section.');
+        redirect('admin-dashboard');
+        return;
+    }
+
+    $domain_id = domain_id_get();
+    $data['domains'] = $this->db->where('status',1)->get('domains')->result_array();
+    $data['datas'] = $this->db
+    ->where(array('domain_id' => $domain_id))
+    ->where(($this->session->userdata('role') != 1) ? array('team_id' =>$this->session->userdata('user_id')) : array())
+    ->get('dsa_enquiry_tbl')->result();
+    
+    $data['heading'] = $this->Dashboard_Model->common_rows('dsa_enquiry','settings', $domain_id); 
+    $this->load->view('admin/template/header');
+    $this->load->view('admin/page/dsa_enquiry', $data);
+    $this->load->view('admin/template/footer');
+}
+
 public function loanEnquiry()
 {
     if ($this->session->userdata('type') != 'admin' && !has_permission('Loan Enquiry')) {

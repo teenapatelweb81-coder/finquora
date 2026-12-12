@@ -707,6 +707,7 @@ $route['admin/access-denied'] = 'admin/Dashboard/accessDenied';
 $route['admin/loan-enquiry'] = 'admin/Dashboard/loanEnquiry';
 $route['admin/government-services'] = 'admin/Dashboard/governmentServices';
 $route['admin/brand-loan'] = 'admin/Dashboard/brandLoan';
+$route['admin/dsa-enquiry'] = 'admin/Dashboard/dsaEnquiry';
 
 $route['admin/cibil-score-check'] = 'admin/Dashboard/cibilScoreCheck';
 $route['admin/addCibilLink'] = 'admin/Dashboard/addCibilLink';
